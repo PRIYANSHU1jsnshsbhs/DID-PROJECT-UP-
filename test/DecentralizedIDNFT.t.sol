@@ -14,7 +14,11 @@ contract DecentralizedIDNFTTest is Test {
 
     function testRegister() public {
         vm.prank(user);
-        nft.register("ipfs://QmExampleCid", bytes32(uint256(uint160(user)))); // dummy did
+        nft.register(
+            "ipfs://QmExampleCid",
+            bytes32(uint256(uint160(user))),
+            DecentralizedIDNFT.UserType.INDIVIDUAL
+        );
 
         uint256 tokenId = nft.addressToTokenId(user);
         assertEq(nft.tokenURI(tokenId), "ipfs://QmExampleCid");
@@ -22,7 +26,11 @@ contract DecentralizedIDNFTTest is Test {
 
     function testSoulbound() public {
         vm.prank(user);
-        nft.register("ipfs://QmExampleCid", bytes32(uint256(uint160(user)))); // dummy did
+        nft.register(
+            "ipfs://QmExampleCid",
+            bytes32(uint256(uint160(user))),
+            DecentralizedIDNFT.UserType.INDIVIDUAL
+        );
 
         uint256 tokenId = nft.addressToTokenId(user);
 
