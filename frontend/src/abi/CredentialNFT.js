@@ -875,4 +875,4 @@ export const CREDENTIAL_NFT_ABI = [
       }
     ]
   }
-];
+]

@@ -127,24 +127,41 @@ function FounderDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-violet-900 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-white"></div>
+      <div className="min-h-screen flex items-center justify-center bg-[#0C1733] relative overflow-hidden text-white">
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_35%,#1d3c80_0%,#0C1733_60%,#0C1733_100%)]" />
+          <div className="absolute inset-0 bg-[url('/hero.jpg')] bg-cover bg-center opacity-10 mix-blend-overlay" />
+          <div className="absolute inset-0 bg-grid-faint" />
+          <div className="absolute -top-40 -left-40 w-[550px] h-[550px] bg-gradient-to-br from-indigo-500/15 via-cyan-400/10 to-transparent rounded-full blur-3xl animate-pulse" />
+          <div className="absolute -bottom-40 -right-40 w-[550px] h-[550px] bg-gradient-to-tr from-emerald-500/15 via-sky-400/10 to-transparent rounded-full blur-3xl animate-pulse [animation-delay:1.2s]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0C1733]/30 via-[#0C1733]/70 to-[#0C1733]" />
+        </div>
+        <div className="relative w-20 h-20 border-4 border-white/20 border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-violet-900 flex items-center justify-center p-4">
-        <div className="bg-white/10 backdrop-blur-sm rounded-lg p-8 max-w-md w-full">
-          <div className="text-center">
-            <div className="text-red-400 text-xl mb-4">⚠️ Access Denied</div>
-            <p className="text-white mb-6">{error}</p>
+      <div className="min-h-screen flex items-center justify-center bg-[#0C1733] relative overflow-hidden p-6 text-white">
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_35%,#1d3c80_0%,#0C1733_60%,#0C1733_100%)]" />
+          <div className="absolute inset-0 bg-[url('/hero.jpg')] bg-cover bg-center opacity-10 mix-blend-overlay" />
+          <div className="absolute inset-0 bg-grid-faint" />
+          <div className="absolute -top-40 -left-40 w-[550px] h-[550px] bg-gradient-to-br from-indigo-500/15 via-cyan-400/10 to-transparent rounded-full blur-3xl animate-pulse" />
+          <div className="absolute -bottom-40 -right-40 w-[550px] h-[550px] bg-gradient-to-tr from-emerald-500/15 via-sky-400/10 to-transparent rounded-full blur-3xl animate-pulse [animation-delay:1.2s]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0C1733]/30 via-[#0C1733]/70 to-[#0C1733]" />
+        </div>
+        <div className="relative max-w-md w-full rounded-2xl p-px bg-gradient-to-br from-white/20 via-white/10 to-transparent">
+          <div className="absolute inset-0 rounded-2xl backdrop-blur-xl bg-white/5" />
+          <div className="relative rounded-2xl p-8 text-center space-y-6">
+            <div className="text-red-300 text-xl">⚠️ Access Denied</div>
+            <p className="text-white/80 text-sm leading-relaxed">{error}</p>
             <button
               onClick={() => navigate('/')}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors"
+              className="group relative rounded-full px-8 py-3 font-semibold text-[#0C1733] overflow-hidden inline-flex justify-center bg-gradient-to-r from-white via-slate-100 to-white hover:scale-[1.03] transition"
             >
-              Go Back
+              <span className="relative">Go Back</span>
             </button>
           </div>
         </div>
@@ -153,58 +170,65 @@ function FounderDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-violet-900">
-      {/* Header */}
-      <div className="bg-white/10 backdrop-blur-sm border-b border-white/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <div className="flex items-center space-x-4">
-              <h1 className="text-2xl font-bold text-white">Founder Dashboard</h1>
-              <div className="flex items-center space-x-2 bg-yellow-500/20 text-yellow-100 px-3 py-1 rounded-full text-sm">
-                <div className="w-2 h-2 bg-yellow-400 rounded-full"></div>
-                <span>Admin</span>
-              </div>
+    <div className="min-h-screen flex flex-col bg-[#0C1733] text-white relative overflow-hidden">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_35%,#1d3c80_0%,#0C1733_60%,#0C1733_100%)]" />
+        <div className="absolute inset-0 bg-[url('/hero.jpg')] bg-cover bg-center opacity-10 mix-blend-overlay" />
+        <div className="absolute inset-0 bg-grid-faint" />
+        <div className="absolute -top-40 -left-40 w-[650px] h-[650px] bg-gradient-to-br from-indigo-500/15 via-cyan-400/10 to-transparent rounded-full blur-3xl animate-pulse" />
+        <div className="absolute -bottom-40 -right-40 w-[650px] h-[650px] bg-gradient-to-tr from-emerald-500/15 via-sky-400/10 to-transparent rounded-full blur-3xl animate-pulse [animation-delay:1.2s]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0C1733]/30 via-[#0C1733]/70 to-[#0C1733]" />
+      </div>
+
+      {/* Top bar */}
+      <div className="sticky top-0 z-20 backdrop-blur supports-[backdrop-filter]:bg-white/5 bg-white/5 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <h1 className="text-xl font-bold tracking-tight">Founder Dashboard</h1>
+            <div className="flex items-center space-x-2 bg-yellow-400/15 text-yellow-200 px-3 py-1 rounded-full text-xs">
+              <div className="w-2 h-2 bg-yellow-300 rounded-full animate-pulse" />
+              <span className="uppercase tracking-wide">Admin</span>
             </div>
-            <div className="flex items-center space-x-3">
-              {/* IPFS Metadata Button */}
-              {ipfsMetadata && (
-                <button
-                  onClick={handleIPFSClick}
-                  className="bg-blue-500/20 text-blue-100 px-4 py-2 rounded-lg hover:bg-blue-500/30 transition-colors flex items-center space-x-2"
-                  title="View IPFS Metadata"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  <span>IPFS Data</span>
-                </button>
-              )}
+          </div>
+          <div className="flex items-center gap-3">
+            {ipfsMetadata && (
               <button
-                onClick={handleDisconnect}
-                className="bg-red-500/20 text-red-100 px-4 py-2 rounded-lg hover:bg-red-500/30 transition-colors"
+                onClick={handleIPFSClick}
+                className="group relative rounded-full px-5 py-2 text-sm font-medium overflow-hidden bg-white/10 hover:bg-white/15 border border-white/15 flex items-center gap-2 transition"
+                title="View IPFS Metadata"
               >
-                Disconnect
+                <ExternalLink className="w-4 h-4" />
+                <span>IPFS</span>
               </button>
-            </div>
+            )}
+            <button
+              onClick={handleDisconnect}
+              className="group relative rounded-full px-5 py-2 text-sm font-semibold text-[#0C1733] overflow-hidden bg-gradient-to-r from-white via-slate-100 to-white hover:scale-[1.04] active:scale-95 transition"
+            >
+              <span className="relative">Disconnect</span>
+            </button>
           </div>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="flex space-x-1 bg-white/10 backdrop-blur-sm rounded-xl p-1">
+      <div className="max-w-7xl mx-auto px-6 py-10 flex-1 w-full">
+        <div className="flex space-x-1 bg-white/10 backdrop-blur rounded-full p-1 border border-white/10 max-w-xl relative overflow-hidden animate-scale-in">
+          <span className="absolute inset-y-0 my-auto h-2/3 w-[40%] left-0 bg-gradient-to-r from-white/10 via-white/5 to-transparent rounded-full animate-pan-slow pointer-events-none" />
           <button
             onClick={() => setActiveTab('pending')}
-            className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${activeTab === 'pending'
-              ? 'bg-white text-purple-600 shadow-lg'
-              : 'text-white hover:bg-white/10'
+            className={`flex-1 py-3 px-6 rounded-full text-sm font-medium transition-all relative ${activeTab === 'pending'
+              ? 'bg-white text-[#0C1733] shadow animate-fade-up'
+              : 'text-white/70 hover:text-white hover:bg-white/10'
               }`}
           >
             Pending Requests ({pendingRequests.length})
           </button>
           <button
             onClick={() => setActiveTab('verified')}
-            className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${activeTab === 'verified'
-              ? 'bg-white text-purple-600 shadow-lg'
-              : 'text-white hover:bg-white/10'
+            className={`flex-1 py-3 px-6 rounded-full text-sm font-medium transition-all relative ${activeTab === 'verified'
+              ? 'bg-white text-[#0C1733] shadow animate-fade-up'
+              : 'text-white/70 hover:text-white hover:bg-white/10'
               }`}
           >
             Verified Companies ({verifiedCompanies.length})
@@ -212,59 +236,48 @@ function FounderDashboard() {
         </div>
 
         {/* Tab Content */}
-        <div className="mt-8">
+        <div className="mt-10">
           {activeTab === 'pending' && (
-            <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-8">
-              <h2 className="text-2xl font-bold text-gray-800 mb-6">Pending Verification Requests</h2>
+            <div className="relative rounded-2xl p-px bg-gradient-to-br from-white/15 via-white/5 to-transparent animate-slide-in glass-border">
+              <div className="absolute inset-0 rounded-2xl backdrop-blur-xl bg-white/5" />
+              <div className="relative rounded-2xl p-8">
+                <h2 className="text-xl font-semibold mb-6 tracking-wide text-white/90">Pending Verification Requests</h2>
 
-              {pendingRequests.length === 0 ? (
+                {pendingRequests.length === 0 ? (
                 <div className="text-center py-12">
-                  <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-                    <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-white/10 rounded-full flex items-center justify-center text-white/40">
+                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                   </div>
-                  <h3 className="text-lg font-medium text-gray-900 mb-2">No Pending Requests</h3>
-                  <p className="text-gray-600">All verification requests have been processed.</p>
+                  <h3 className="text-sm font-medium text-white/80 mb-2">No Pending Requests</h3>
+                  <p className="text-xs text-white/50">All verification requests have been processed.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {pendingRequests.map((company) => (
-                    <div key={company.address} className="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl p-6 border border-yellow-200">
+                    <div key={company.address} className="group relative rounded-xl p-5 bg-white/5 border border-white/10 backdrop-blur hover:bg-white/8 transition hover-tilt animate-scale-in">
                       <div className="flex justify-between items-start mb-4">
                         <div>
-                          <h3 className="font-bold text-gray-800 text-lg">{company.name}</h3>
-                          <p className="text-sm text-gray-600">{company.address.slice(0, 6)}...{company.address.slice(-4)}</p>
+                          <h3 className="font-semibold text-sm text-white/90">{company.name}</h3>
+                          <p className="text-[11px] text-white/50">{company.address.slice(0, 6)}...{company.address.slice(-4)}</p>
                         </div>
-                        <span className="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full">
-                          Pending
+                        <span className="px-2 py-0.5 text-[10px] font-medium bg-yellow-400/15 text-yellow-200 rounded-full">
+                          PENDING
                         </span>
                       </div>
-
-                      <p className="text-gray-700 mb-4">{company.description}</p>
-
+                      <p className="text-xs text-white/70 mb-4 leading-relaxed line-clamp-3">{company.description}</p>
                       {company.ipfsMetadata && (
-                        <a
-                          href={`https://ipfs.io/ipfs/${company.ipfsMetadata.replace('ipfs://', '')}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-blue-600 hover:text-blue-800 mb-4 block"
-                        >
-                          View Company Documents →
-                        </a>
+                        <a href={`https://ipfs.io/ipfs/${company.ipfsMetadata.replace('ipfs://', '')}`} target="_blank" rel="noopener noreferrer" className="text-[11px] text-cyan-300 hover:text-cyan-200 transition mb-3 inline-flex items-center gap-1">Docs ↗</a>
                       )}
-
-                      <div className="flex space-x-3">
+                      <div className="flex gap-2">
                         <button
                           onClick={() => handleVerifyCompany(company.address)}
                           disabled={processing === company.address}
-                          className="flex-1 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="flex-1 rounded-full px-4 py-2 text-xs font-medium bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#0C1733] hover:opacity-90 transition disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                           {processing === company.address ? (
-                            <div className="flex items-center justify-center">
-                              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
-                              Verifying...
-                            </div>
+                            <div className="flex items-center justify-center gap-2"><div className="w-3 h-3 border-2 border-[#0C1733]/40 border-t-transparent rounded-full animate-spin" /> Verifying</div>
                           ) : (
                             'Verify'
                           )}
@@ -272,58 +285,58 @@ function FounderDashboard() {
                         <button
                           onClick={() => handleRejectCompany(company.address)}
                           disabled={processing === company.address}
-                          className="flex-1 bg-red-600 text-white py-2 px-4 rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="flex-1 rounded-full px-4 py-2 text-xs font-medium bg-red-500/80 text-white hover:bg-red-400 transition disabled:opacity-40 disabled:cursor-not-allowed"
                         >
-                          {processing === company.address ? 'Processing...' : 'Reject'}
+                          {processing === company.address ? 'Wait...' : 'Reject'}
                         </button>
                       </div>
                     </div>
                   ))}
                 </div>
               )}
+              </div>
             </div>
           )}
 
           {activeTab === 'verified' && (
-            <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-8">
-              <h2 className="text-2xl font-bold text-gray-800 mb-6">Verified Companies</h2>
+            <div className="relative rounded-2xl p-px bg-gradient-to-br from-white/15 via-white/5 to-transparent animate-slide-in glass-border">
+              <div className="absolute inset-0 rounded-2xl backdrop-blur-xl bg-white/5" />
+              <div className="relative rounded-2xl p-8">
+                <h2 className="text-xl font-semibold mb-6 tracking-wide text-white/90">Verified Companies</h2>
 
-              {verifiedCompanies.length === 0 ? (
+                {verifiedCompanies.length === 0 ? (
                 <div className="text-center py-12">
-                  <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-                    <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-white/10 rounded-full flex items-center justify-center text-white/40">
+                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                     </svg>
                   </div>
-                  <h3 className="text-lg font-medium text-gray-900 mb-2">No Verified Companies</h3>
-                  <p className="text-gray-600">Verified companies will appear here.</p>
+                  <h3 className="text-sm font-medium text-white/80 mb-2">No Verified Companies</h3>
+                  <p className="text-xs text-white/50">Verified companies will appear here.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                   {verifiedCompanies.map((company) => (
-                    <div key={company.address} className="bg-gradient-to-br from-green-50 to-blue-50 rounded-xl p-6 border border-green-200">
+                    <div key={company.address} className="group relative rounded-xl p-5 bg-white/5 border border-white/10 backdrop-blur hover:bg-white/8 transition hover-tilt animate-scale-in">
                       <div className="flex justify-between items-start mb-4">
                         <div>
-                          <h3 className="font-bold text-gray-800 text-lg">{company.name}</h3>
-                          <p className="text-sm text-gray-600">{company.address.slice(0, 6)}...{company.address.slice(-4)}</p>
+                          <h3 className="font-semibold text-sm text-white/90">{company.name}</h3>
+                          <p className="text-[11px] text-white/50">{company.address.slice(0, 6)}...{company.address.slice(-4)}</p>
                         </div>
-                        <span className="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full flex items-center">
-                          <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <span className="px-2 py-0.5 text-[10px] font-medium bg-emerald-400/20 text-emerald-200 rounded-full flex items-center gap-1">
+                          <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                           </svg>
-                          Verified
+                          VERIFIED
                         </span>
                       </div>
-
-                      <p className="text-gray-700 mb-4">{company.description}</p>
-
-                      <p className="text-sm text-gray-500">
-                        Verified on {new Date(Number(company.registrationTime) * 1000).toLocaleDateString()}
-                      </p>
+                      <p className="text-xs text-white/70 mb-4 leading-relaxed line-clamp-3">{company.description}</p>
+                      <p className="text-[11px] text-white/50">Verified on {new Date(Number(company.registrationTime) * 1000).toLocaleDateString()}</p>
                     </div>
                   ))}
                 </div>
               )}
+              </div>
             </div>
           )}
         </div>

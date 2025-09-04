@@ -4,316 +4,106 @@ import { useNavigate } from "react-router-dom";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { useWeb3 } from "../lib/Web3Context";
-import { RegistrationDemo } from "../components/RegistrationDemo";
-import {
-  ShieldCheck,
-  UserCheck,
-  TrendingUp,
-  Users,
-  Award,
-  FileCheck,
-  CheckCircle2,
-  UserPlus,
-  Building,
-  ArrowRight,
-  Crown
-} from "lucide-react";
+import { ShieldCheck, FileCheck, TrendingUp } from "lucide-react";
 
 export default function Home() {
   const navigate = useNavigate();
-  const { isConnected, isRegistered, userType, isFounder, loading } = useWeb3();
+  const { isConnected, isRegistered, userType } = useWeb3();
+
+  const goToDashboard = () => {
+    if (!isConnected || !isRegistered) return;
+    if (userType === 1 || userType === 'individual') navigate('/dashboard/worker');
+    else if (userType === 2 || userType === 'company') navigate('/dashboard/company');
+    else navigate('/dashboard/founder');
+  };
 
   return (
-    <div className="min-h-screen bg-background">
+  <div className="min-h-screen flex flex-col bg-[#0C1733] text-white font-[system-ui]">
       <Header />
-
-      {/* Hero Section */}
-      <section className="container mx-auto px-6 py-20 text-center">
-        <div className="max-w-4xl mx-auto">
-          {/* Show personalized welcome for registered users */}
-          {isConnected && isRegistered ? (
-            <div className="mb-12">
-              {isFounder ? (
+      <main className="flex-1">
+        <section className="relative overflow-hidden">
+          <div className="absolute inset-0">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,#1d3c80_0%,#0C1733_60%,#0C1733_100%)]" />
+            <div className="absolute inset-0 bg-[url('/hero.jpg')] bg-cover bg-center opacity-10 mix-blend-overlay" />
+            <div className="absolute inset-0 bg-grid-strong [mask-image:radial-gradient(circle_at_center,black,transparent_70%)]" />
+            <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-gradient-to-br from-indigo-500/20 via-cyan-400/10 to-transparent rounded-full blur-3xl animate-pulse" />
+            <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-gradient-to-tr from-emerald-500/20 via-sky-400/10 to-transparent rounded-full blur-3xl animate-pulse [animation-delay:1.2s]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0C1733]/40 via-[#0C1733]/70 to-[#0C1733]" />
+          </div>
+          <div className="relative container mx-auto px-6 pt-32 pb-28 text-center max-w-5xl">
+            <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-8 leading-tight">
+              <span className="bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent drop-shadow-sm">Work that</span>{' '}
+              <span className="relative inline-block">
+                <span className="relative z-10 bg-gradient-to-r from-cyan-300 via-emerald-300 to-sky-400 bg-clip-text text-transparent">speaks for you</span>
+                <span className="absolute -inset-1 blur-lg bg-gradient-to-r from-cyan-400/40 via-emerald-300/40 to-sky-400/40 rounded-full" aria-hidden />
+              </span>
+            </h1>
+            <p className="text-base md:text-lg text-white/70 leading-relaxed mb-12 max-w-2xl mx-auto">
+              Verifiable, portable & tamper‑proof proof of work and credentials — owned entirely by you.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              {(!isConnected || !isRegistered) && (
                 <>
-                  <h1 className="text-5xl md:text-6xl font-bold text-yellow-600 mb-6 animate-fade-in">
-                    Welcome back, Founder! 👑
-                  </h1>
-                  <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-                    Manage the NayiPehchaan platform and verify companies to ensure trust in the ecosystem.
-                  </p>
-                  <Button
-                    size="lg"
-                    onClick={() => navigate('/dashboard/founder')}
-                    className="bg-yellow-600 hover:bg-yellow-700 text-white shadow-lg rounded-full px-8 py-6"
-                  >
-                    <Crown className="w-5 h-5 mr-2" />
-                    Go to Founder Dashboard
-                    <ArrowRight className="w-4 h-4 ml-2" />
+                  <Button onClick={() => navigate('/register/worker')} className="group relative rounded-full px-14 py-7 font-semibold text-[#0C1733] overflow-hidden min-w-[350px] justify-center transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]">
+                    <span className="absolute inset-0 bg-gradient-to-r from-white via-slate-100 to-white transition-transform duration-500 group-hover:scale-110" />
+                    <span className="relative tracking-wide text-lg">Worker</span>
+                    <span className="absolute inset-0 rounded-full ring-1 ring-black/10 group-hover:ring-white/40 transition" />
+                    <span className="pointer-events-none absolute -inset-2 rounded-full opacity-0 group-hover:opacity-60 blur-2xl bg-gradient-to-r from-cyan-300/40 via-emerald-300/30 to-sky-400/40 transition" />
+                  </Button>
+                  <Button onClick={() => navigate('/register/company')} variant="outline" className="group relative rounded-full px-14 py-7 border-white/30 text-white/90 hover:text-white hover:border-white/50 hover:bg-white/10 backdrop-blur min-w-[350px] justify-center transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]">
+                    <span className="absolute -inset-px rounded-full bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition" />
+                    <span className="relative tracking-wide text-lg">Company</span>
+                    <span className="pointer-events-none absolute -inset-2 rounded-full opacity-0 group-hover:opacity-50 blur-2xl bg-gradient-to-r from-cyan-300/30 via-emerald-300/20 to-sky-400/30 transition" />
                   </Button>
                 </>
-              ) : (userType === 1 || userType === 'individual') ? (
-                <>
-                  <h1 className="text-5xl md:text-6xl font-bold text-primary mb-6 animate-fade-in">
-                    Welcome back, Worker! 🎯
-                  </h1>
-                  <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-                    Your verified digital identity is ready. Access your dashboard to manage credentials and work history.
-                  </p>
-                  <Button
-                    size="lg"
-                    onClick={() => navigate('/dashboard/worker')}
-                    className="bg-hero-gradient hover:opacity-90 text-white shadow-lg rounded-full px-8 py-6"
-                  >
-                    <UserCheck className="w-5 h-5 mr-2" />
-                    Go to My Dashboard
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </>
-              ) : (userType === 2 || userType === 'company') ? (
-                <>
-                  <h1 className="text-5xl md:text-6xl font-bold text-primary mb-6 animate-fade-in">
-                    Welcome back, Company! 🏢
-                  </h1>
-                  <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-                    Manage your company profile and issue verified credentials to your employees.
-                  </p>
-                  <Button
-                    size="lg"
-                    onClick={() => navigate('/dashboard/company')}
-                    className="bg-hero-gradient hover:opacity-90 text-white shadow-lg rounded-full px-8 py-6"
-                  >
-                    <Building className="w-5 h-5 mr-2" />
-                    Go to Company Dashboard
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </>
-              ) : null}
-            </div>
-          ) : (
-            /* Show default welcome for new users */
-            <>
-              <h1 className="text-5xl md:text-6xl font-bold text-primary mb-6 animate-fade-in">
-                Work that speaks for you
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-                Build your verified digital identity. Track your work history.
-                Make your experience count with blockchain-powered verification.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-                <Button
-                  size="lg"
-                  onClick={() => navigate('/register/worker')}
-                  className="bg-hero-gradient hover:opacity-90 text-white shadow-lg rounded-full px-8 py-6"
-                >
-                  <UserPlus className="w-5 h-5 mr-2" />
-                  Start as Worker
-                  <ArrowRight className="w-4 h-4 ml-2" />
+              )}
+              {(isConnected && isRegistered) && (
+                <Button onClick={goToDashboard} className="group relative rounded-full px-14 py-7 font-semibold text-[#0C1733] overflow-hidden min-w-[360px] justify-center transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]">
+                  <span className="absolute inset-0 bg-gradient-to-r from-white via-slate-100 to-white transition-transform duration-500 group-hover:scale-110" />
+                  <span className="relative tracking-wide text-lg">Dashboard</span>
+                  <span className="absolute inset-0 rounded-full ring-1 ring-black/10 group-hover:ring-white/40 transition" />
+                  <span className="pointer-events-none absolute -inset-2 rounded-full opacity-0 group-hover:opacity-60 blur-2xl bg-gradient-to-r from-cyan-300/40 via-emerald-300/30 to-sky-400/40 transition" />
                 </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  onClick={() => navigate('/register/company')}
-                  className="rounded-full px-8 py-6"
-                >
-                  <Building className="w-5 h-5 mr-2" />
-                  Join as Company
-                </Button>
-              </div>
-            </>
-          )}
-
-          <div className="grid md:grid-cols-3 gap-8 mt-16">
-            <div className="text-center p-6 rounded-2xl bg-card shadow-card">
-              <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <ShieldCheck className="w-8 h-8 text-success" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Verified Identity</h3>
-              <p className="text-muted-foreground">Secure blockchain verification of your work credentials</p>
+              )}
             </div>
-
-            <div className="text-center p-6 rounded-2xl bg-card shadow-card">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FileCheck className="w-8 h-8 text-primary" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Work History</h3>
-              <p className="text-muted-foreground">Complete record of your professional journey</p>
-            </div>
-
-            <div className="text-center p-6 rounded-2xl bg-card shadow-card">
-              <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <TrendingUp className="w-8 h-8 text-accent" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Career Growth</h3>
-              <p className="text-muted-foreground">Build credibility and unlock better opportunities</p>
+            <div className="mt-14 flex flex-wrap items-center justify-center gap-6 opacity-70 text-xs tracking-wider">
+              <span className="uppercase text-white/50">Powered By</span>
+              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">Ethereum</span>
+              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">IPFS</span>
+              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">Wagmi</span>
+              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">OpenZeppelin</span>
             </div>
           </div>
-
-          {/* Registration Demo */}
-          <div className="mt-16">
-            <h2 className="text-3xl font-bold text-center mb-8">Auto-Routing Demo</h2>
-            <RegistrationDemo />
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="bg-muted/30 py-16">
-        <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-3 gap-8 text-center">
-            <div className="p-6">
-              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Users className="w-6 h-6 text-primary" />
-              </div>
-              <div className="text-3xl font-bold text-primary mb-2">10,000+</div>
-              <div className="text-muted-foreground">Verified Workers</div>
-            </div>
-
-            <div className="p-6">
-              <div className="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Building className="w-6 h-6 text-success" />
-              </div>
-              <div className="text-3xl font-bold text-success mb-2">500+</div>
-              <div className="text-muted-foreground">Partner Companies</div>
-            </div>
-
-            <div className="p-6">
-              <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Award className="w-6 h-6 text-accent" />
-              </div>
-              <div className="text-3xl font-bold text-accent mb-2">50,000+</div>
-              <div className="text-muted-foreground">Work Records Verified</div>
+        </section>
+        <section className="relative bg-[#0F2147] py-24 overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,#1b3a77_0%,#0F2147_60%,#0F2147_100%)] opacity-70" />
+          <div className="absolute inset-0 bg-grid-faint [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]" />
+          <div className="relative container mx-auto px-6">
+            <div className="grid md:grid-cols-3 gap-7 max-w-5xl mx-auto">
+              {[
+                { icon: ShieldCheck, label: 'Verified Identity', accent: 'from-emerald-400/0 to-emerald-400/20' },
+                { icon: FileCheck, label: 'Immutable Proof', accent: 'from-cyan-400/0 to-cyan-400/20' },
+                { icon: TrendingUp, label: 'Credible Growth', accent: 'from-indigo-400/0 to-indigo-400/20' }
+              ].map((f, i) => {
+                const Icon = f.icon;
+                return (
+                  <div key={f.label} className="group relative h-44 rounded-2xl p-px">
+                    <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br from-white/10 via-white/5 to-white/0 opacity-0 group-hover:opacity-100 transition`} />
+                    <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${f.accent} opacity-0 group-hover:opacity-100 transition`} />
+                    <div className="relative h-full rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 flex flex-col items-center justify-center gap-4 overflow-hidden">
+                      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.12),transparent_70%)]" />
+                      <div className="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center shadow-inner group-hover:scale-105 transition transform">
+                        <Icon className="w-7 h-7 text-white drop-shadow group-hover:animate-float" />
+                      </div>
+                      <span className="text-xs font-medium uppercase tracking-[0.15em] text-white/60 group-hover:text-white/80 transition">{f.label}</span>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* How it Works */}
-      <section className="container mx-auto px-6 py-20">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-primary mb-4">How NayiPehchaan Works</h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Simple steps to build your verified digital identity
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="text-center p-8 rounded-2xl bg-card shadow-card">
-            <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <UserPlus className="w-8 h-8 text-primary" />
-            </div>
-            <h3 className="text-2xl font-semibold mb-4">1. Register</h3>
-            <p className="text-muted-foreground">
-              Create your profile with basic information and upload your documents
-            </p>
-          </div>
-
-          <div className="text-center p-8 rounded-2xl bg-card shadow-card">
-            <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <FileCheck className="w-8 h-8 text-accent" />
-            </div>
-            <h3 className="text-2xl font-semibold mb-4">2. Add Experience</h3>
-            <p className="text-muted-foreground">
-              Record your work history and upload certificates from employers
-            </p>
-          </div>
-
-          <div className="text-center p-8 rounded-2xl bg-card shadow-card">
-            <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <CheckCircle2 className="w-8 h-8 text-success" />
-            </div>
-            <h3 className="text-2xl font-semibold mb-4">3. Get Verified</h3>
-            <p className="text-muted-foreground">
-              Companies verify your work, creating a permanent blockchain record
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Benefits Section */}
-      <section className="bg-muted/30 py-20">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-primary mb-4">Why Choose NayiPehchaan?</h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center flex-shrink-0">
-                  <ShieldCheck className="w-6 h-6 text-success" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">Tamper-Proof Records</h3>
-                  <p className="text-muted-foreground">Your work history is secured on blockchain, impossible to fake or alter.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                  <UserCheck className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">Build Trust</h3>
-                  <p className="text-muted-foreground">Verified credentials help you stand out and gain employer confidence.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center flex-shrink-0">
-                  <TrendingUp className="w-6 h-6 text-accent" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">Better Opportunities</h3>
-                  <p className="text-muted-foreground">Access higher-paying jobs with your proven track record.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative">
-              <div className="w-full h-80 bg-hero-gradient rounded-2xl shadow-card-lg flex items-center justify-center">
-                <div className="text-center text-white">
-                  <Award className="w-16 h-16 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold mb-2">Your Digital Identity</h3>
-                  <p className="opacity-90">Secure • Verified • Portable</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="container mx-auto px-6 py-20 text-center">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-4xl font-bold text-primary mb-6">Ready to Build Your Digital Identity?</h2>
-          <p className="text-xl text-muted-foreground mb-8">
-            Join thousands of workers who have already started their verified career journey.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button
-              size="lg"
-              onClick={() => navigate('/register/worker')}
-              className="bg-hero-gradient hover:opacity-90 text-white shadow-lg rounded-full px-8"
-            >
-              <UserPlus className="w-5 h-5 mr-2" />
-              Get Started Now
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => navigate('/register/company')}
-              className="rounded-full px-8"
-            >
-              <Building className="w-5 h-5 mr-2" />
-              Partner with Us
-            </Button>
-          </div>
-        </div>
-      </section>
-
+        </section>
+      </main>
       <Footer />
     </div>
   );

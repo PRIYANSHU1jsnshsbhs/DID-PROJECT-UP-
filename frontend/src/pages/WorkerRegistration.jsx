@@ -149,7 +149,7 @@ export default function WorkerRegistration() {
 
             <div className="space-y-4">
               <div>
-                <Label htmlFor="fullName" className="flex items-center gap-2">
+                <Label htmlFor="fullName" className="flex items-center gap-2 mb-1.5">
                   <UserRound className="w-4 h-4" />
                   Full Name *
                 </Label>
@@ -158,13 +158,13 @@ export default function WorkerRegistration() {
                   placeholder="Enter your full name"
                   value={formData.fullName}
                   onChange={(e) => handleInputChange('fullName', e.target.value)}
-                  className="rounded-full"
+                  className="rounded-full mt-2"
                   required
                 />
               </div>
 
               <div>
-                <Label htmlFor="dateOfBirth" className="flex items-center gap-2">
+                <Label htmlFor="dateOfBirth" className="flex items-center gap-2 mb-1.5">
                   <Calendar className="w-4 h-4" />
                   Date of Birth *
                 </Label>
@@ -173,13 +173,13 @@ export default function WorkerRegistration() {
                   type="date"
                   value={formData.dateOfBirth}
                   onChange={(e) => handleInputChange('dateOfBirth', e.target.value)}
-                  className="rounded-full"
+                  className="rounded-full mt-2"
                   required
                 />
               </div>
 
               <div>
-                <Label htmlFor="address" className="flex items-center gap-2">
+                <Label htmlFor="address" className="flex items-center gap-2 mb-1.5">
                   <MapPin className="w-4 h-4" />
                   Address *
                 </Label>
@@ -188,13 +188,13 @@ export default function WorkerRegistration() {
                   placeholder="Enter your address"
                   value={formData.address}
                   onChange={(e) => handleInputChange('address', e.target.value)}
-                  className="rounded-full"
+                  className="rounded-full mt-2"
                   required
                 />
               </div>
 
               <div>
-                <Label htmlFor="phoneNumber" className="flex items-center gap-2">
+                <Label htmlFor="phoneNumber" className="flex items-center gap-2 mb-1.5">
                   <Phone className="w-4 h-4" />
                   Phone Number *
                 </Label>
@@ -204,7 +204,7 @@ export default function WorkerRegistration() {
                   placeholder="Enter your phone number"
                   value={formData.phoneNumber}
                   onChange={(e) => handleInputChange('phoneNumber', e.target.value)}
-                  className="rounded-full pl-6"
+                  className="rounded-full pl-6 mt-2"
                   required
                 />
               </div>
@@ -224,7 +224,7 @@ export default function WorkerRegistration() {
             </div>
 
             <div>
-              <Label htmlFor="aadharNumber" className="flex items-center gap-2">
+              <Label htmlFor="aadharNumber" className="flex items-center gap-2 mb-1.5">
                 <CreditCard className="w-4 h-4" />
                 Aadhar Card Number *
               </Label>
@@ -234,7 +234,7 @@ export default function WorkerRegistration() {
                 placeholder="Enter your 12-digit Aadhar number"
                 value={formData.aadharNumber}
                 onChange={(e) => handleInputChange('aadharNumber', e.target.value)}
-                className="rounded-full"
+                className="rounded-full mt-2"
                 required
               />
               <p className="text-sm text-muted-foreground mt-2">
@@ -318,105 +318,117 @@ export default function WorkerRegistration() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-[#0C1733] text-white relative overflow-hidden">
       <Header />
-
-      <div className="container mx-auto px-6 py-12">
-        <div className="max-w-md mx-auto">
-          <div className="bg-card rounded-2xl shadow-card p-8">
-            {/* Progress Steps */}
-            <div className="flex justify-between items-center mb-8">
-              {[1, 2, 3].map((stepNumber) => (
-                <div key={stepNumber} className="flex items-center">
-                  <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors ${stepNumber <= step
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-muted text-muted-foreground'
-                      }`}
-                  >
-                    {stepNumber < step ? (
-                      <CheckCircle2 className="w-4 h-4" />
-                    ) : (
-                      stepNumber
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_35%,#1d3c80_0%,#0C1733_60%,#0C1733_100%)]" />
+        <div className="absolute inset-0 bg-[url('/hero.jpg')] bg-cover bg-center opacity-10 mix-blend-overlay" />
+        <div className="absolute inset-0 bg-grid-faint" />
+        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-gradient-to-br from-indigo-500/15 via-cyan-400/10 to-transparent rounded-full blur-3xl animate-pulse" />
+        <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-gradient-to-tr from-emerald-500/15 via-sky-400/10 to-transparent rounded-full blur-3xl animate-pulse [animation-delay:1.2s]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0C1733]/30 via-[#0C1733]/70 to-[#0C1733]" />
+      </div>
+      <div className="container mx-auto px-6 py-20 flex-1 w-full">
+        <div className="max-w-lg mx-auto">
+          <div className="mb-10 text-center space-y-4">
+            <h1 className="text-4xl font-bold tracking-tight leading-tight">
+              <span className="bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">Worker Registration</span>
+            </h1>
+            <p className="text-white/60 text-sm max-w-md mx-auto">Create your verifiable on-chain identity in a few quick steps.</p>
+          </div>
+          <div className="relative rounded-2xl p-px bg-gradient-to-br from-white/10 via-white/5 to-transparent">
+            <div className="absolute inset-0 rounded-2xl backdrop-blur-xl bg-white/5" />
+            <div className="relative rounded-2xl p-8 space-y-6">
+              {/* Progress Steps */}
+              <div className="flex justify-between items-center mb-8">
+                {[1, 2, 3].map((stepNumber) => (
+                  <div key={stepNumber} className="flex items-center">
+                    <div
+                      className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-medium transition-all border ${stepNumber <= step
+                        ? 'bg-white text-[#0C1733] border-white shadow'
+                        : 'bg-white/10 text-white/50 border-white/10'
+                        }`}
+                    >
+                      {stepNumber < step ? (
+                        <CheckCircle2 className="w-4 h-4" />
+                      ) : (
+                        stepNumber
+                      )}
+                    </div>
+                    {stepNumber < 3 && (
+                      <div
+                        className={`w-14 h-0.5 ml-2 transition-colors ${stepNumber < step ? 'bg-white' : 'bg-white/15'
+                          }`}
+                      />
                     )}
                   </div>
-                  {stepNumber < 3 && (
-                    <div
-                      className={`w-16 h-0.5 ml-2 transition-colors ${stepNumber < step ? 'bg-primary' : 'bg-muted'
-                        }`}
-                    />
-                  )}
-                </div>
-              ))}
-            </div>
-
-            {renderStep()}
-
-            {/* Navigation Buttons */}
-            <div className="flex justify-between mt-8">
-              <Button
-                variant="outline"
-                onClick={handlePrevious}
-                disabled={step === 1}
-                className="rounded-full"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Previous
-              </Button>
-
-              {step === 3 ? (
-                !isConnected ? (
-                  <Button
-                    onClick={connectWallet}
-                    disabled={web3Loading}
-                    className="bg-hero-gradient hover:opacity-90 text-white rounded-full px-8"
-                  >
-                    {web3Loading ? (
-                      <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                        Connecting...
-                      </>
-                    ) : (
-                      <>
-                        Connect Wallet to Continue
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                      </>
-                    )}
-                  </Button>
+                ))}
+              </div>
+              {renderStep()}
+              {/* Navigation Buttons */}
+              <div className="flex justify-between mt-10">
+                <Button
+                  variant="outline"
+                  onClick={handlePrevious}
+                  disabled={step === 1}
+                  className="rounded-full border-white/30 text-white hover:bg-white/10 hover:text-white"
+                >
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Previous
+                </Button>
+                {step === 3 ? (
+                  !isConnected ? (
+                    <Button
+                      onClick={connectWallet}
+                      disabled={web3Loading}
+                      className="rounded-full px-8 bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#0C1733] font-semibold hover:opacity-90"
+                    >
+                      {web3Loading ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          Connecting...
+                        </>
+                      ) : (
+                        <>
+                          Connect Wallet to Continue
+                          <ArrowRight className="w-4 h-4 ml-2" />
+                        </>
+                      )}
+                    </Button>
+                  ) : (
+                    <Button
+                      onClick={handleSubmit}
+                      disabled={isLoading}
+                      className="rounded-full px-8 bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#0C1733] font-semibold hover:opacity-90"
+                    >
+                      {isLoading ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          Creating DID...
+                        </>
+                      ) : (
+                        <>
+                          Create My Identity
+                          <CheckCircle2 className="w-4 h-4 ml-2" />
+                        </>
+                      )}
+                    </Button>
+                  )
                 ) : (
                   <Button
-                    onClick={handleSubmit}
-                    disabled={isLoading}
-                    className="bg-hero-gradient hover:opacity-90 text-white rounded-full px-8"
+                    onClick={handleNext}
+                    disabled={!validateStep(step)}
+                    className="rounded-full bg-white text-[#0C1733] font-semibold hover:bg-white/90"
                   >
-                    {isLoading ? (
-                      <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                        Creating DID...
-                      </>
-                    ) : (
-                      <>
-                        Create My Identity
-                        <CheckCircle2 className="w-4 h-4 ml-2" />
-                      </>
-                    )}
+                    Next
+                    <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
-                )
-              ) : (
-                <Button
-                  onClick={handleNext}
-                  disabled={!validateStep(step)}
-                  className="rounded-full"
-                >
-                  Next
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              )}
+                )}
+              </div>
             </div>
           </div>
         </div>
       </div>
-
       <Footer />
     </div>
   );

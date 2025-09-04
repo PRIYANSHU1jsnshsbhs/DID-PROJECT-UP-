@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "dist/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "env": {
+    "VITE_PINATA_JWT": "@pinata-jwt",
+    "VITE_PINATA_API_KEY": "@pinata-api-key",
+    "VITE_PINATA_SECRET_KEY": "@pinata-secret-key",
+    "VITE_CHAIN_ID": "11155111",
+    "VITE_CHAIN_NAME": "Sepolia Test Network",
+    "VITE_RPC_URL": "@sepolia-rpc-url",
+    "VITE_DID_CONTRACT_ADDRESS": "@did-contract-address",
+    "VITE_COMPANY_REGISTRY_ADDRESS": "@company-registry-address",
+    "VITE_CREDENTIAL_NFT_ADDRESS": "@credential-nft-address",
+    "VITE_FOUNDER_ADDRESS": "@founder-address"
+  }
+}

@@ -50,129 +50,79 @@ function IndividualDashboard() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-violet-900">
-      {/* Header */}
-      <div className="bg-white/10 backdrop-blur-sm border-b border-white/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <div className="flex items-center space-x-4">
-              <h1 className="text-2xl font-bold text-white">Individual Dashboard</h1>
-              <div className="flex items-center space-x-2 bg-green-500/20 text-green-100 px-3 py-1 rounded-full text-sm">
-                <div className="w-2 h-2 bg-green-400 rounded-full"></div>
-                <span>{address?.slice(0, 6)}...{address?.slice(-4)}</span>
-              </div>
-            </div>
-            <div className="flex items-center space-x-3">
-              {/* IPFS Metadata Button */}
-              {ipfsMetadata && (
-                <button
-                  onClick={handleIPFSClick}
-                  className="bg-purple-500/20 text-purple-100 px-3 py-1 rounded-full text-sm hover:bg-purple-500/30 transition-colors flex items-center space-x-1"
-                >
-                  <ExternalLink className="w-3 h-3" />
-                  <span>View IPFS</span>
-                </button>
-              )}
-              <button
-                onClick={refreshCredentials}
-                className="bg-green-500/20 text-green-100 px-3 py-1 rounded-full text-sm hover:bg-green-500/30 transition-colors"
-              >
-                Refresh
+    <div className="min-h-screen bg-[#0B1430] text-white flex items-start justify-center py-6 px-4 md:px-8 relative overflow-hidden">
+      {/* animated subtle gradient layer */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.35] mix-blend-screen bg-animated-gradient" />
+      <div className="w-full max-w-[1400px] rounded-3xl bg-[#121C40]/95 backdrop-blur-xl border border-[#6D7AA5]/40 shadow-[0_0_0_1px_#233056] overflow-hidden relative animate-scaleIn">
+        {/* Header */}
+        <div className="h-16 flex items-center px-8 bg-[#6D7AA5]/60 border-b border-[#6D7AA5]/50">
+          <h1 className="font-bold text-xl tracking-wide">Individual Dashboard</h1>
+        </div>
+
+        {/* Tabs */}
+    <div className="px-8 pt-6 pb-4 flex flex-wrap gap-4">
+          {[
+            { id: 'profile', label: 'My Profile' },
+            { id: 'search', label: 'Search Companies' },
+            { id: 'experiences', label: 'My Experiences' },
+            { id: 'credentials', label: 'My Credentials' },
+            { id: 'requests', label: 'My Requests' },
+          ].map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+      className={`px-8 h-12 rounded-xl text-sm font-semibold tracking-wide transition-all shadow-sm border border-[#6D7AA5]/40 bg-[#E4F0FF] text-[#111E41] hover:shadow md:active:scale-[0.97] relative overflow-hidden ${activeTab === tab.id ? 'ring-2 ring-white/60 pulse-border' : 'opacity-90 hover:opacity-100'}`}
+            >
+              {tab.label}
+      {activeTab === tab.id && <span className="absolute inset-0 rounded-xl bg-white/30 animate-pulse opacity-0" />}
+            </button>
+          ))}
+          <div className="ml-auto flex items-center gap-3">
+            {ipfsMetadata && (
+              <button onClick={handleIPFSClick} className="px-5 h-11 rounded-xl text-xs font-medium bg-[#E4F0FF]/80 text-[#111E41] border border-[#6D7AA5]/50 hover:bg-white transition flex items-center gap-1">
+                <ExternalLink className="w-4 h-4" /> IPFS
               </button>
-              <button
-                onClick={handleDisconnect}
-                className="bg-red-500/20 text-red-100 px-4 py-2 rounded-lg hover:bg-red-500/30 transition-colors"
-              >
-                Disconnect
-              </button>
-            </div>
+            )}
+            <button onClick={refreshCredentials} className="px-5 h-11 rounded-xl text-xs font-semibold bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#0B1430] hover:brightness-110 transition">Refresh</button>
+            <button onClick={handleDisconnect} className="px-5 h-11 rounded-xl text-xs font-semibold bg-red-500/90 hover:bg-red-400 transition">Disconnect</button>
           </div>
         </div>
-      </div>
 
-      {/* Navigation Tabs */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="flex space-x-1 bg-white/10 backdrop-blur-sm rounded-xl p-1">
-          <button
-            onClick={() => setActiveTab('profile')}
-            className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${activeTab === 'profile'
-              ? 'bg-white text-purple-600 shadow-lg'
-              : 'text-white hover:bg-white/10'
-              }`}
-          >
-            My Profile
-          </button>
-          <button
-            onClick={() => setActiveTab('search')}
-            className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${activeTab === 'search'
-              ? 'bg-white text-purple-600 shadow-lg'
-              : 'text-white hover:bg-white/10'
-              }`}
-          >
-            Search Companies
-          </button>
-          <button
-            onClick={() => setActiveTab('experiences')}
-            className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${activeTab === 'experiences'
-              ? 'bg-white text-purple-600 shadow-lg'
-              : 'text-white hover:bg-white/10'
-              }`}
-          >
-            My Experiences
-          </button>
-          <button
-            onClick={() => setActiveTab('credentials')}
-            className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${activeTab === 'credentials'
-              ? 'bg-white text-purple-600 shadow-lg'
-              : 'text-white hover:bg-white/10'
-              }`}
-          >
-            My Credentials
-          </button>
-          <button
-            onClick={() => setActiveTab('requests')}
-            className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${activeTab === 'requests'
-              ? 'bg-white text-purple-600 shadow-lg'
-              : 'text-white hover:bg-white/10'
-              }`}
-          >
-            My Requests
-          </button>
+        {/* Body layout */}
+    <div className="px-8 pb-10">
+      <div className="rounded-2xl bg-[#6D7AA5]/50 border border-[#6D7AA5]/60 shadow-inner relative min-h-[460px] p-8 flex flex-col">
+              <div className="absolute inset-0 rounded-2xl pointer-events-none" style={{boxShadow:'inset 0 0 0 1px #1F2A4A, 0 0 0 1px #8491B9'}} />
+              {/* Dynamic tab content */}
+              {activeTab === 'profile' && (
+                <div className="animate-fadeIn w-full"> <UserProfile /> </div>
+              )}
+              {activeTab === 'search' && (
+                <div className="animate-fadeIn w-full"> <CompanySearch onRequestCredential={handleRequestCredential} /> </div>
+              )}
+              {activeTab === 'experiences' && (
+                <div className="animate-fadeIn w-full"> <ExperiencesList userAddress={address} key={`exp-${refreshKey}`} /> </div>
+              )}
+              {activeTab === 'credentials' && (
+                <div className="animate-fadeIn w-full"> <CredentialsList userAddress={address} key={`cred-${refreshKey}`} /> </div>
+              )}
+              {activeTab === 'requests' && (
+                <div className="animate-fadeIn w-full"> <RequestsList userAddress={address} key={`req-${refreshKey}`} /> </div>
+              )}
+            </div>
         </div>
 
-        {/* Tab Content */}
-        <div className="mt-8">
-          <DebugCredentials />
-          <ContractTestComponent />
-          {activeTab === 'profile' && (
-            <UserProfile />
-          )}
-          {activeTab === 'search' && (
-            <CompanySearch onRequestCredential={handleRequestCredential} />
-          )}
-          {activeTab === 'experiences' && (
-            <ExperiencesList userAddress={address} key={`exp-${refreshKey}`} />
-          )}
-          {activeTab === 'credentials' && (
-            <CredentialsList userAddress={address} key={`cred-${refreshKey}`} />
-          )}
-          {activeTab === 'requests' && (
-            <RequestsList userAddress={address} key={`req-${refreshKey}`} />
-          )}
-        </div>
+        {/* Request Modal */}
+        {showRequestModal && (
+          <RequestCredentialModal
+            company={selectedCompany}
+            onClose={() => setShowRequestModal(false)}
+            onSuccess={() => {
+              setShowRequestModal(false)
+              setActiveTab('requests')
+            }}
+          />
+        )}
       </div>
-
-      {/* Request Modal */}
-      {showRequestModal && (
-        <RequestCredentialModal
-          company={selectedCompany}
-          onClose={() => setShowRequestModal(false)}
-          onSuccess={() => {
-            setShowRequestModal(false)
-            setActiveTab('requests')
-          }}
-        />
-      )}
     </div>
   )
 }

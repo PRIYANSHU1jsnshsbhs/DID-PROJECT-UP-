@@ -115,78 +115,75 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold text-gray-800">Process Credential Request</h2>
-          <button
-            onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      {/* Backdrop */}
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-xl" onClick={onClose} />
+      <div className="relative bg-white/5 border border-white/10 rounded-2xl shadow-[0_0_0_1px_rgba(255,255,255,0.05)] max-w-3xl w-full p-8 max-h-[90vh] overflow-y-auto animate-scaleIn">
+        {/* Glow / gradient accents */}
+        <div className="pointer-events-none absolute -inset-px rounded-2xl bg-gradient-to-br from-indigo-500/20 via-transparent to-fuchsia-500/20 opacity-60" />
+        <div className="relative">
+          <div className="flex justify-between items-start mb-8">
+            <div>
+              <h2 className="text-lg font-semibold tracking-wide text-white/90 mb-1">Process Credential Request</h2>
+              <p className="text-[12px] text-white/50">Approve or reject and optionally mint a verified NFT credential.</p>
+            </div>
+            <button
+              onClick={onClose}
+              className="text-white/40 hover:text-white/80 transition-colors"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
 
-        {/* Request Details */}
-        <div className="mb-6 p-4 bg-gray-50 rounded-lg">
-          <h3 className="font-medium text-gray-800 mb-2">Request Details</h3>
-          <p className="text-sm text-gray-600 mb-1">
-            <strong>Employee:</strong> {request.employee}
-          </p>
-          <p className="text-sm text-gray-600 mb-1">
-            <strong>Type:</strong> {request.credentialType?.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
-          </p>
-          <p className="text-sm text-gray-600">
-            <strong>Message:</strong> {request.requestMessage}
-          </p>
-        </div>
+          {/* Request Details */}
+          <div className="mb-8 p-5 rounded-xl bg-white/5 border border-white/10">
+            <h3 className="text-xs font-semibold tracking-wide text-white/60 mb-3">REQUEST DETAILS</h3>
+            <div className="space-y-1 text-[12px]">
+              <p className="text-white/70"><span className="text-white/40 mr-1">Employee:</span>{request.employee}</p>
+              <p className="text-white/70"><span className="text-white/40 mr-1">Type:</span>{request.credentialType?.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}</p>
+              <p className="text-white/70 leading-relaxed"><span className="text-white/40 mr-1">Message:</span>{request.requestMessage || '—'}</p>
+            </div>
+          </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Decision */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Decision
-            </label>
-            <div className="flex space-x-4">
-              <label className="flex items-center">
-                <input
-                  type="radio"
-                  name="decision"
-                  value="approve"
-                  checked={decision === 'approve'}
-                  onChange={(e) => setDecision(e.target.value)}
-                  className="mr-2"
-                />
-                <span className="text-green-600 font-medium">Approve</span>
-              </label>
-              <label className="flex items-center">
-                <input
-                  type="radio"
-                  name="decision"
-                  value="reject"
-                  checked={decision === 'reject'}
-                  onChange={(e) => setDecision(e.target.value)}
-                  className="mr-2"
-                />
-                <span className="text-red-600 font-medium">Reject</span>
-              </label>
+            <label className="block text-xs font-semibold tracking-wide text-white/60 mb-3">DECISION</label>
+            <div className="flex gap-4">
+              <button
+                type="button"
+                onClick={() => setDecision('approve')}
+                className={`px-4 py-2 rounded-lg text-xs font-medium transition border backdrop-blur
+                  ${decision === 'approve'
+                    ? 'bg-emerald-400/20 border-emerald-300/30 text-emerald-200 shadow-[0_0_0_1px_rgba(16,185,129,0.4),0_0_12px_-2px_rgba(16,185,129,0.5)]'
+                    : 'bg-white/5 border-white/10 text-white/50 hover:text-white/80 hover:bg-white/10'}
+                `}
+              >Approve</button>
+              <button
+                type="button"
+                onClick={() => setDecision('reject')}
+                className={`px-4 py-2 rounded-lg text-xs font-medium transition border backdrop-blur
+                  ${decision === 'reject'
+                    ? 'bg-rose-400/20 border-rose-300/30 text-rose-200 shadow-[0_0_0_1px_rgba(244,63,94,0.4),0_0_12px_-2px_rgba(244,63,94,0.5)]'
+                    : 'bg-white/5 border-white/10 text-white/50 hover:text-white/80 hover:bg-white/10'}
+                `}
+              >Reject</button>
             </div>
           </div>
 
           {/* Credential Details (only if approving) */}
           {decision === 'approve' && (
             <>
-              <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg mb-4">
-                <h4 className="text-sm font-medium text-blue-900 mb-1">
-                  {isCollegeDegree ? 'College Degree Information' : 'Work Experience Information'}
+              <div className="p-5 bg-white/5 border border-white/10 rounded-xl mb-2">
+                <h4 className="text-xs font-semibold tracking-wide text-white/60 mb-2">
+                  {isCollegeDegree ? 'COLLEGE DEGREE INFORMATION' : 'WORK EXPERIENCE INFORMATION'}
                 </h4>
-                <p className="text-sm text-blue-700">
+                <p className="text-[11px] text-white/50 leading-relaxed">
                   {isCollegeDegree
-                    ? 'Fill in the educational credential details to create the NFT.'
-                    : 'Fill in the work experience details to create the NFT.'
-                  }
+                    ? 'Provide academic credential fields; these will be embedded into immutable metadata.'
+                    : 'Provide role & performance details; they will be stored permanently in the NFT metadata.'}
                 </p>
               </div>
 
@@ -195,7 +192,7 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                 <>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-[11px] font-medium text-white/60 mb-2">
                         Degree Name *
                       </label>
                       <input
@@ -203,13 +200,13 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                         name="degreeName"
                         value={credentialData.degreeName}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        className="glass-input"
                         placeholder="e.g., Bachelor of Science"
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-[11px] font-medium text-white/60 mb-2">
                         Major/Field of Study
                       </label>
                       <input
@@ -217,7 +214,7 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                         name="major"
                         value={credentialData.major}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        className="glass-input"
                         placeholder="e.g., Computer Science"
                       />
                     </div>
@@ -225,7 +222,7 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-[11px] font-medium text-white/60 mb-2">
                         Institution *
                       </label>
                       <input
@@ -233,13 +230,13 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                         name="institution"
                         value={credentialData.institution}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        className="glass-input"
                         placeholder="e.g., University of Technology"
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-[11px] font-medium text-white/60 mb-2">
                         Graduation Year *
                       </label>
                       <input
@@ -247,7 +244,7 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                         name="graduationYear"
                         value={credentialData.graduationYear}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        className="glass-input"
                         placeholder="e.g., 2024"
                         required
                       />
@@ -256,7 +253,7 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-[11px] font-medium text-white/60 mb-2">
                         GPA
                       </label>
                       <input
@@ -264,12 +261,12 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                         name="gpa"
                         value={credentialData.gpa}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        className="glass-input"
                         placeholder="e.g., 3.8"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-[11px] font-medium text-white/60 mb-2">
                         Honors/Awards
                       </label>
                       <input
@@ -277,7 +274,7 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                         name="honors"
                         value={credentialData.honors}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        className="glass-input"
                         placeholder="e.g., Summa Cum Laude"
                       />
                     </div>
@@ -288,7 +285,7 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                 <>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-[11px] font-medium text-white/60 mb-2">
                         Position *
                       </label>
                       <input
@@ -296,13 +293,13 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                         name="position"
                         value={credentialData.position}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        className="glass-input"
                         placeholder="e.g., Senior Developer"
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-[11px] font-medium text-white/60 mb-2">
                         Department
                       </label>
                       <input
@@ -310,7 +307,7 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                         name="department"
                         value={credentialData.department}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        className="glass-input"
                         placeholder="e.g., Engineering"
                       />
                     </div>
@@ -318,7 +315,7 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-[11px] font-medium text-white/60 mb-2">
                         Start Date *
                       </label>
                       <input
@@ -326,12 +323,12 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                         name="startDate"
                         value={credentialData.startDate}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        className="glass-input"
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-[11px] font-medium text-white/60 mb-2">
                         End Date
                       </label>
                       <input
@@ -339,21 +336,21 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                         name="endDate"
                         value={credentialData.endDate}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        className="glass-input"
                         placeholder="Leave empty if currently employed"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-[11px] font-medium text-white/60 mb-2">
                       Performance Rating
                     </label>
                     <select
                       name="performance"
                       value={credentialData.performance}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                      className="glass-input"
                     >
                       <option value="">Select performance rating</option>
                       <option value="excellent">Excellent</option>
@@ -367,7 +364,7 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
 
               {/* Common Fields */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-[11px] font-medium text-white/60 mb-2">
                   {isCollegeDegree ? 'Skills/Competencies Gained' : 'Skills Gained'}
                 </label>
                 <input
@@ -375,16 +372,16 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                   name="skills"
                   value={credentialData.skills}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="glass-input"
                   placeholder={isCollegeDegree
-                    ? "Python, Data Analysis, Research (comma separated)"
-                    : "React, Node.js, Python (comma separated)"
+                    ? 'Python, Data Analysis, Research (comma separated)'
+                    : 'React, Node.js, Python (comma separated)'
                   }
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-[11px] font-medium text-white/60 mb-2">
                   {isCollegeDegree ? 'Additional Details' : 'Job Description & Achievements'}
                 </label>
                 <textarea
@@ -392,10 +389,10 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
                   value={credentialData.description}
                   onChange={handleChange}
                   rows="4"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                  className="glass-input resize-none"
                   placeholder={isCollegeDegree
-                    ? "Additional information about coursework, projects, achievements..."
-                    : "Describe the role, responsibilities, and key achievements..."
+                    ? 'Additional information about coursework, projects, achievements...'
+                    : 'Describe the role, responsibilities, and key achievements...'
                   }
                 />
               </div>
@@ -403,40 +400,40 @@ function ProcessRequestModal({ request, onClose, onSuccess }) {
           )}
 
           {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
-              <p className="text-sm text-red-600">{error}</p>
+            <div className="p-3 bg-rose-500/10 border border-rose-400/30 rounded-lg">
+              <p className="text-[12px] text-rose-300">{error}</p>
             </div>
           )}
 
-          <div className="flex space-x-3 pt-4">
+          <div className="flex gap-3 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-3 px-4 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              Cancel
-            </button>
+              className="flex-1 h-12 rounded-lg border border-white/10 bg-white/5 text-white/70 text-sm font-medium hover:bg-white/10 hover:text-white transition"
+            >Cancel</button>
             <button
               type="submit"
               disabled={loading}
-              className={`flex-1 py-3 px-4 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${decision === 'approve'
-                ? 'bg-green-600 hover:bg-green-700'
-                : decision === 'reject'
-                  ? 'bg-red-600 hover:bg-red-700'
-                  : 'bg-gray-400'
-                }`}
+              className={`flex-1 h-12 rounded-lg text-sm font-medium tracking-wide transition relative overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed
+                ${decision === 'approve'
+                  ? 'bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#0B1430] hover:from-emerald-300 hover:to-cyan-300'
+                  : decision === 'reject'
+                    ? 'bg-gradient-to-r from-rose-500 to-fuchsia-500 text-white hover:from-rose-400 hover:to-fuchsia-400'
+                    : 'bg-white/10 text-white/50 cursor-not-allowed'}
+              `}
             >
               {loading ? (
-                <div className="flex items-center justify-center">
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
-                  Processing...
+                <div className="flex items-center justify-center gap-2">
+                  <div className="w-5 h-5 border-2 border-white/40 border-t-transparent rounded-full animate-spin" />
+                  <span>Processing...</span>
                 </div>
               ) : (
-                `${decision === 'approve' ? 'Approve' : decision === 'reject' ? 'Reject' : 'Process'} Request`
+                <span>{decision === 'approve' ? 'Approve Request' : decision === 'reject' ? 'Reject Request' : 'Select Decision'}</span>
               )}
             </button>
           </div>
         </form>
+        </div>
       </div>
     </div>
   )

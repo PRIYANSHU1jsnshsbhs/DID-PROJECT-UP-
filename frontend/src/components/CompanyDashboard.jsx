@@ -84,165 +84,114 @@ function CompanyDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-violet-900 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-white"></div>
+      <div className="min-h-screen flex items-center justify-center bg-[#0B1430] relative overflow-hidden">
+        <div className="absolute inset-0 bg-animated-gradient opacity-30" />
+        <div className="w-24 h-24 rounded-full border-4 border-white/20 border-t-transparent animate-spin" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-violet-900">
-      {/* Header */}
-      <div className="bg-white/10 backdrop-blur-sm border-b border-white/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <div className="flex items-center space-x-4">
-              <h1 className="text-2xl font-bold text-white">Company Dashboard</h1>
-              <div className="flex items-center space-x-2 bg-green-500/20 text-green-100 px-3 py-1 rounded-full text-sm">
-                <div className="w-2 h-2 bg-green-400 rounded-full"></div>
-                <span>{address?.slice(0, 6)}...{address?.slice(-4)}</span>
-              </div>
-            </div>
-            <div className="flex items-center space-x-3">
-              {/* IPFS Metadata Button */}
-              {ipfsMetadata && (
-                <button
-                  onClick={handleIPFSClick}
-                  className="bg-blue-500/20 text-blue-100 px-4 py-2 rounded-lg hover:bg-blue-500/30 transition-colors flex items-center space-x-2"
-                  title="View IPFS Metadata"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  <span>IPFS Data</span>
-                </button>
-              )}
-              <button
-                onClick={handleDisconnect}
-                className="bg-red-500/20 text-red-100 px-4 py-2 rounded-lg hover:bg-red-500/30 transition-colors"
-              >
-                Disconnect
-              </button>
-            </div>
-          </div>
+    <div className="min-h-screen bg-[#0B1430] text-white flex items-start justify-center py-6 px-4 md:px-8 relative overflow-hidden">
+      <div className="absolute inset-0 bg-animated-gradient opacity-30 pointer-events-none" />
+      <div className="w-full max-w-[1400px] rounded-3xl bg-[#121C40]/95 backdrop-blur-xl border border-[#6D7AA5]/40 shadow-[0_0_0_1px_#233056] overflow-hidden relative animate-scaleIn">
+        {/* Header */}
+        <div className="h-16 flex items-center px-8 bg-[#6D7AA5]/60 border-b border-[#6D7AA5]/50">
+          <h1 className="font-bold text-xl tracking-wide flex items-center gap-3">Company Dashboard {isVerified ? <span className='px-2 py-0.5 text-[10px] rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30'>VERIFIED</span> : <span className='px-2 py-0.5 text-[10px] rounded-full bg-yellow-400/20 text-yellow-200 border border-yellow-300/30'>PENDING</span>}</h1>
         </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Navigation Tabs */}
-        <div className="mb-8">
-          <div className="flex space-x-1 bg-white/10 backdrop-blur-sm rounded-xl p-1">
+        {/* Tabs & Controls */}
+        <div className="px-8 pt-6 pb-4 flex flex-wrap gap-4">
+          {[
+            { id: 'profile', label: 'Company Profile' },
+            { id: 'requests', label: 'Credential Requests' },
+          ].map(tab => (
             <button
-              onClick={() => setActiveTab('profile')}
-              className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${activeTab === 'profile'
-                ? 'bg-white text-purple-600 shadow-lg'
-                : 'text-white hover:bg-white/10'
-                }`}
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-8 h-12 rounded-xl text-sm font-semibold tracking-wide transition-all shadow-sm border border-[#6D7AA5]/40 bg-[#E4F0FF] text-[#111E41] hover:shadow relative overflow-hidden ${activeTab === tab.id ? 'ring-2 ring-white/60 pulse-border' : 'opacity-90 hover:opacity-100'}`}
             >
-              Company Profile
+              {tab.label}
             </button>
-            <button
-              onClick={() => setActiveTab('requests')}
-              className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${activeTab === 'requests'
-                ? 'bg-white text-purple-600 shadow-lg'
-                : 'text-white hover:bg-white/10'
-                }`}
-            >
-              Credential Requests
-            </button>
+          ))}
+          <div className="ml-auto flex items-center gap-3">
+            {ipfsMetadata && (
+              <button onClick={handleIPFSClick} title="View IPFS Metadata" className="px-5 h-11 rounded-xl text-xs font-medium bg-[#E4F0FF]/80 text-[#111E41] border border-[#6D7AA5]/50 hover:bg-white transition flex items-center gap-1"><ExternalLink className='w-4 h-4' />IPFS</button>
+            )}
+            <button onClick={handleDisconnect} className="px-5 h-11 rounded-xl text-xs font-semibold bg-red-500/90 hover:bg-red-400 transition">Disconnect</button>
           </div>
         </div>
 
-        {/* Verification Status Alert */}
-        {!isVerified && (
-          <div className="bg-yellow-500/20 border border-yellow-500/40 rounded-xl p-4 mb-8">
-            <div className="flex items-center gap-3">
-              <AlertTriangle className="w-6 h-6 text-yellow-400" />
-              <div>
-                <h3 className="text-lg font-semibold text-white">Verification Pending</h3>
-                <p className="text-yellow-100">
-                  Your company is awaiting verification from the founder. You can process credential requests but cannot issue new experience NFTs until verified.
-                </p>
+        {/* Content Panel */}
+        <div className="px-8 pb-10">
+          {!isVerified && (
+            <div className="rounded-xl bg-yellow-400/15 border border-yellow-300/30 p-4 mb-8 flex gap-3 items-start">
+              <AlertTriangle className="w-6 h-6 text-yellow-300 flex-shrink-0" />
+              <div className="text-sm text-yellow-100 leading-relaxed">
+                <p className="font-medium mb-1">Verification Pending</p>
+                <p className="text-xs opacity-80">You can review credential requests while waiting for founder verification.</p>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* Tab Content */}
-        {activeTab === 'profile' && (
-          <UserProfile />
-        )}
-
-        {activeTab === 'requests' && (
-          <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-8">
-            <h2 className="text-2xl font-bold text-gray-800 mb-6">Credential Requests</h2>
-
-            {requests.length === 0 ? (
-              <div className="text-center py-12">
-                <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-                  <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-medium text-gray-900 mb-2">No Requests Yet</h3>
-                <p className="text-gray-600">Credential requests from employees will appear here.</p>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {requests.map((request) => (
-                  <div key={request.id} className="bg-gray-50 rounded-lg p-6 border border-gray-200">
-                    <div className="flex justify-between items-start mb-4">
-                      <div>
-                        <h3 className="font-semibold text-gray-800">
-                          {request.credentialType?.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
-                        </h3>
-                        <p className="text-sm text-gray-600">
-                          From: {request.employee?.slice(0, 6)}...{request.employee?.slice(-4)}
-                        </p>
-                      </div>
-                      {getStatusBadge(request)}
+          <div className="rounded-2xl bg-[#6D7AA5]/50 border border-[#6D7AA5]/60 shadow-inner relative min-h-[460px] p-8 flex flex-col animate-scaleIn">
+            <div className="absolute inset-0 rounded-2xl pointer-events-none" style={{boxShadow:'inset 0 0 0 1px #1F2A4A, 0 0 0 1px #8491B9'}} />
+            {activeTab === 'profile' && (
+              <div className="animate-fadeIn w-full"><UserProfile /></div>
+            )}
+            {activeTab === 'requests' && (
+              <div className="animate-fadeIn w-full space-y-6">
+                <h2 className="text-xl font-semibold tracking-wide text-white/90">Credential Requests</h2>
+                {requests.length === 0 ? (
+                  <div className="text-center py-20 opacity-70">
+                    <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-white/10 flex items-center justify-center glow-loop">
+                      <svg className="w-10 h-10 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                     </div>
-
-                    <div className="mb-4">
-                      <p className="text-sm font-medium text-gray-700 mb-2">Request Message:</p>
-                      <div className="bg-white p-3 rounded-md border border-gray-200">
-                        <p className="text-gray-700 text-sm leading-relaxed">
-                          {request.requestMessage || 'No message provided'}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-500">
-                        {new Date(Number(request.requestTime) * 1000).toLocaleDateString()}
-                      </span>
-                      {!request.isProcessed && (
-                        <button
-                          onClick={() => handleProcessRequest(request)}
-                          className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors"
-                        >
-                          Process Request
-                        </button>
-                      )}
-                    </div>
+                    <p className="text-sm font-medium text-white/80 mb-2">No Requests Yet</p>
+                    <p className="text-xs text-white/50">Employee credential requests will appear here.</p>
                   </div>
-                ))}
+                ) : (
+                  <div className="space-y-5">
+                    {requests.map((request) => (
+                      <div key={request.id} className="group relative rounded-xl p-6 bg-white/5 border border-white/10 backdrop-blur hover:bg-white/8 transition">
+                        <div className="flex justify-between items-start mb-4">
+                          <div>
+                            <h3 className="font-semibold text-sm text-white/90">
+                              {request.credentialType?.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                            </h3>
+                            <p className="text-[11px] text-white/50">From: {request.employee?.slice(0, 6)}...{request.employee?.slice(-4)}</p>
+                          </div>
+                          {getStatusBadge(request)}
+                        </div>
+                        <div className="mb-4">
+                          <p className="text-[11px] font-medium text-white/60 mb-1">Request Message</p>
+                          <div className="bg-white/10 p-3 rounded-md border border-white/10">
+                            <p className="text-white/70 text-xs leading-relaxed">{request.requestMessage || 'No message provided'}</p>
+                          </div>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-[11px] text-white/40">{new Date(Number(request.requestTime) * 1000).toLocaleDateString()}</span>
+                          {!request.isProcessed && (
+                            <button onClick={() => handleProcessRequest(request)} className="rounded-full px-5 py-2 text-xs font-medium bg-gradient-to-r from-indigo-400 to-cyan-400 text-[#0B1430] hover:opacity-90 transition">Process</button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>
+        </div>
+
+        {/* Process Modal */}
+        {showProcessModal && selectedRequest && (
+          <ProcessRequestModal
+            request={selectedRequest}
+            onClose={() => setShowProcessModal(false)}
+            onSuccess={() => { setShowProcessModal(false); loadRequests(); }}
+          />
         )}
       </div>
-
-      {/* Process Modal */}
-      {showProcessModal && selectedRequest && (
-        <ProcessRequestModal
-          request={selectedRequest}
-          onClose={() => setShowProcessModal(false)}
-          onSuccess={() => {
-            setShowProcessModal(false)
-            loadRequests()
-          }}
-        />
-      )}
     </div>
   )
 }

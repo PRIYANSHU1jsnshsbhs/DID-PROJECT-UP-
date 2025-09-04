@@ -114,28 +114,37 @@ export default function CompanyRegistration() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-[#0C1733] text-white relative overflow-hidden">
       <Header />
+      {/* Background layers */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_35%,#1d3c80_0%,#0C1733_60%,#0C1733_100%)]" />
+        <div className="absolute inset-0 bg-[url('/hero.jpg')] bg-cover bg-center opacity-10 mix-blend-overlay" />
+        <div className="absolute inset-0 bg-grid-faint" />
+        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-gradient-to-br from-indigo-500/15 via-cyan-400/10 to-transparent rounded-full blur-3xl animate-pulse" />
+        <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-gradient-to-tr from-emerald-500/15 via-sky-400/10 to-transparent rounded-full blur-3xl animate-pulse [animation-delay:1.2s]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0C1733]/30 via-[#0C1733]/70 to-[#0C1733]" />
+      </div>
 
-      <div className="container mx-auto px-6 py-12">
-        <div className="max-w-2xl mx-auto">
-          <div className="text-center space-y-4 mb-8">
-            <h1 className="text-3xl font-bold text-primary">Register Your Company</h1>
-            <p className="text-muted-foreground">
-              Join our network of trusted companies and start verifying worker credentials
-            </p>
+      <div className="container mx-auto px-6 py-20 flex-1 w-full">
+        <div className="max-w-3xl mx-auto">
+          <div className="mb-10 text-center space-y-4">
+            <h1 className="text-4xl font-bold tracking-tight leading-tight">
+              <span className="bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">Register Your Company</span>
+            </h1>
+            <p className="text-white/60 text-sm max-w-xl mx-auto">Join the network and start issuing verifiable on-chain credentials.</p>
           </div>
+          <div className="relative rounded-2xl p-px bg-gradient-to-br from-white/15 via-white/10 to-transparent">
+            <div className="absolute inset-0 rounded-2xl backdrop-blur-xl bg-[#0C1733]/60 ring-1 ring-white/10" />
+            <div className="relative rounded-2xl p-8 form-surface">
+              <div className="flex items-center space-x-2 mb-8">
+                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                  <Building2 className="w-5 h-5" />
+                </div>
+                <h2 className="text-lg font-semibold tracking-wide text-white/80 uppercase">Company Information</h2>
+              </div>
 
-          <Card className="shadow-card-lg">
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2">
-                <Building2 className="w-5 h-5" />
-                <span>Company Information</span>
-              </CardTitle>
-            </CardHeader>
-
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
+               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="companyName" className="flex items-center space-x-2">
@@ -148,6 +157,7 @@ export default function CompanyRegistration() {
                       value={formData.companyName}
                       onChange={(e) => handleInputChange('companyName', e.target.value)}
                       required
+                      className="bg-white/10 border-white/20 focus:bg-white/15 focus:border-white/40 text-white placeholder:text-white/40"
                     />
                   </div>
 
@@ -162,22 +172,23 @@ export default function CompanyRegistration() {
                       value={formData.registrationNumber}
                       onChange={(e) => handleInputChange('registrationNumber', e.target.value)}
                       required
+                      className="bg-white/10 border-white/20 focus:bg-white/15 focus:border-white/40 text-white placeholder:text-white/40"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="industry" className="flex items-center space-x-2">
+                  <Label htmlFor="industry" className="flex items-center space-x-2 font-medium text-white/90">
                     <Building2 className="w-4 h-4" />
                     <span>Industry</span>
                   </Label>
                   <Select onValueChange={(value) => handleInputChange('industry', value)}>
-                    <SelectTrigger>
+                    <SelectTrigger className="bg-white text-[#0C1733] border-white/40 focus:ring-0 focus:ring-offset-0 placeholder:text-[#0C1733]/60">
                       <SelectValue placeholder="Select your industry" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="bg-white text-[#0C1733] border-white/40 shadow-xl">
                       {industries.map((industry) => (
-                        <SelectItem key={industry} value={industry}>
+                        <SelectItem key={industry} value={industry} className="cursor-pointer focus:bg-[#0C1733] focus:text-white">
                           {industry}
                         </SelectItem>
                       ))}
@@ -196,6 +207,7 @@ export default function CompanyRegistration() {
                     value={formData.address}
                     onChange={(e) => handleInputChange('address', e.target.value)}
                     required
+                    className="bg-white/10 border-white/20 focus:bg-white/15 focus:border-white/40 text-white placeholder:text-white/40"
                   />
                 </div>
 
@@ -217,6 +229,7 @@ export default function CompanyRegistration() {
                         value={formData.contactPersonName}
                         onChange={(e) => handleInputChange('contactPersonName', e.target.value)}
                         required
+                        className="bg-white/10 border-white/20 focus:bg-white/15 focus:border-white/40 text-white placeholder:text-white/40"
                       />
                     </div>
 
@@ -233,6 +246,7 @@ export default function CompanyRegistration() {
                           value={formData.phoneNumber}
                           onChange={(e) => handleInputChange('phoneNumber', e.target.value)}
                           required
+                          className="bg-white/10 border-white/20 focus:bg-white/15 focus:border-white/40 text-white placeholder:text-white/40"
                         />
                       </div>
 
@@ -248,6 +262,7 @@ export default function CompanyRegistration() {
                           value={formData.email}
                           onChange={(e) => handleInputChange('email', e.target.value)}
                           required
+                          className="bg-white/10 border-white/20 focus:bg-white/15 focus:border-white/40 text-white placeholder:text-white/40"
                         />
                       </div>
                     </div>
@@ -266,7 +281,7 @@ export default function CompanyRegistration() {
                     type="button"
                     onClick={connectWallet}
                     disabled={web3Loading}
-                    className="w-full bg-hero-gradient"
+                    className="w-full rounded-full px-8 bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#0C1733] font-semibold hover:opacity-90"
                   >
                     {web3Loading ? (
                       <>
@@ -281,7 +296,7 @@ export default function CompanyRegistration() {
                   <Button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full bg-hero-gradient"
+                    className="w-full rounded-full px-8 bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#0C1733] font-semibold hover:opacity-90"
                   >
                     {isLoading ? (
                       <>
@@ -297,11 +312,10 @@ export default function CompanyRegistration() {
                   </Button>
                 )}
               </form>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       </div>
-
       <Footer />
     </div>
   );
